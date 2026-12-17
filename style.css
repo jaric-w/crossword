@@ -1,0 +1,79 @@
+@font-face { font-family: Franklin; src: url(fonts/franklin.woff2) format('woff2'); font-weight: 400 800; }
+@font-face { font-family: Zilla; src: url(fonts/zilla.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: Fraktur; src: url(fonts/fraktur.woff2) format('woff2'); font-weight: 700; font-display: block; }
+@font-face { font-family: Caslon; src: url(fonts/caslon.woff2) format('woff2'); }
+@font-face { font-family: Caslon; src: url(fonts/caslon-i.woff2) format('woff2'); font-style: italic; }
+@font-face { font-family: Playfair; src: url(fonts/playfair.woff2) format('woff2'); font-weight: 700 900; }
+:root { --blue: #a7d8ff; --yellow: #ffda00; --cover: #6493e6; --ink: #121212; --n: 11; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { font-family: Franklin, 'Helvetica Neue', Arial, sans-serif; color: var(--ink); background: #fff; overscroll-behavior: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #346eb7; outline-offset: 2px; }
+
+/* cover */
+#cover { min-height: 100dvh; background: var(--cover); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 24px; }
+.mark { width: 84px; }
+#cover h1 { font: 700 46px/1 Zilla, Georgia, serif; margin: 18px 0 12px; letter-spacing: -.01em; }
+.tag { font: 26px/1.25 Zilla, Georgia, serif; font-weight: 400; max-width: 15em; text-wrap: balance; }
+.pill { background: #000; color: #fff; border-radius: 99px; min-height: 50px; padding: 0 58px; font-weight: 600; font-size: 17px; margin: 30px 0 34px; }
+.pill:hover { background: #2b2b2b; }
+.by { font-size: 16px; line-height: 1.5; }
+
+/* puzzle */
+#game { --cell: min(calc((100vw - 12px) / var(--n)), calc((100dvh - 330px) / var(--n)), 46px); display: flex; flex-direction: column; min-height: 100dvh; user-select: none; -webkit-user-select: none; }
+header { display: flex; justify-content: space-between; align-items: center; padding: calc(4px + env(safe-area-inset-top)) 12px 4px; border-bottom: 1px solid #dcdcdc; min-height: 52px; }
+#time { font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; }
+.tools button { min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 600; }
+.tools button:hover { text-decoration: underline; }
+#board { margin: auto; display: grid; grid-template-columns: repeat(var(--n), var(--cell)); grid-auto-rows: var(--cell); gap: 1px; background: #000; border: 3px solid #000; width: max-content; }
+#board { --cell: min(calc((100vw - 12px - 6px - var(--n) * 1px) / var(--n)), calc((100dvh - 330px) / var(--n)), 46px); }
+.c { position: relative; background: #fff; font-size: calc(var(--cell) * .66); line-height: 1; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 calc(var(--cell) * .05); cursor: pointer; touch-action: manipulation; }
+.c.x { background: #000; cursor: default; }
+.c i { position: absolute; top: 1px; left: 2px; font-size: max(9px, calc(var(--cell) * .27)); font-style: normal; }
+.c.word { background: var(--blue); } .c.here { background: var(--yellow); }
+.c.bad::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), #e0263c calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)); }
+.c.shown { color: #2860d8; }
+.c.msg { background: var(--yellow); animation: pop .42s cubic-bezier(.3, 1.6, .5, 1) both; z-index: 1; }
+@keyframes pop { 0% { transform: scale(1); background: #fff; } 50% { transform: scale(1.22); } 100% { transform: scale(1); } }
+#cluebar { display: flex; align-items: stretch; background: var(--blue); min-height: 62px; }
+#cluebar button { width: 48px; flex: none; display: grid; place-items: center; } #cluebar svg { width: 11px; }
+#clue { flex: 1; align-self: center; font-size: 18px; line-height: 1.22; padding: 6px 0; cursor: pointer; }
+#clue b { margin-right: 6px; }
+#keys { padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); background: #eceff1; display: grid; gap: 8px; }
+#keys div { display: flex; justify-content: center; gap: 5px; }
+#keys button { flex: 1; max-width: 46px; height: 48px; background: #fff; border-radius: 5px; box-shadow: 0 1px 0 #9aa0a6; font-size: 20px; font-weight: 500; padding: 0; }
+#keys button.wide { max-width: 64px; flex: 1.45; display: grid; place-items: center; } #keys button:active { background: #cfd8dc; }
+#keys svg { width: 25px; }
+#lists { display: none; }
+#toast { position: fixed; left: 50%; top: 72px; transform: translateX(-50%); background: #000; color: #fff; font-weight: 600; font-size: 16px; padding: 12px 18px; border-radius: 5px; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 88vw; width: max-content; text-align: center; z-index: 5; }
+#toast.on { opacity: 1; }
+@media (max-height: 640px) { #keys button { height: 40px; } #keys { gap: 6px; } #cluebar { min-height: 54px; } #board { --cell: min(calc((100vw - 18px - var(--n) * 1px) / var(--n)), calc((100dvh - 286px) / var(--n)), 46px); } }
+@media (min-width: 900px) and (hover: hover) {
+  #game { display: grid; grid-template: auto auto 1fr / auto minmax(0, 560px); justify-content: center; column-gap: 40px; height: 100vh; }
+  header { grid-column: 1 / -1; } #board { --cell: 46px; margin: 24px 0 0; grid-area: 3 / 1; align-self: start; } #cluebar { grid-area: 2 / 1; margin-top: 24px; }
+  #keys { display: none; }
+  #lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; grid-area: 2 / 2 / 4 / 3; overflow: hidden; padding: 24px 0; }
+  #lists section { overflow: auto; } #lists h2 { font-size: 16px; padding-bottom: 8px; border-bottom: 1px solid #ccc; position: sticky; top: 0; background: #fff; }
+  #lists button { display: grid; grid-template-columns: 30px 1fr; gap: 8px; text-align: left; width: 100%; padding: 7px 4px; font-size: 16px; line-height: 1.25; } #lists b { text-align: right; }
+  #lists button.on { background: var(--blue); } #lists button.done { color: #767676; }
+}
+
+/* front page */
+#paper { min-height: 100dvh; background: #dedad0; padding: 14px 10px 24px; overflow: hidden; }
+#paper article { background: #fbf9f3; max-width: 640px; margin: 0 auto; padding: 14px 16px 22px; box-shadow: 0 10px 34px rgba(60, 50, 30, .28); font-family: Caslon, Georgia, serif; animation: spin 1.15s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes spin { from { transform: rotate(-720deg) scale(.04); } to { transform: none; } }
+.ear { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.mast { font: 700 min(10.1vw, 66px)/1 Fraktur, serif; text-align: center; margin: 12px 0 10px; white-space: nowrap; letter-spacing: -.02em; }
+.rule { border-top: 1px solid; border-bottom: 3px double; padding: 5px 0; text-align: center; font-size: 13px; font-style: italic; }
+#paper h2 { font: 800 clamp(38px, 11vw, 64px)/1.02 Playfair, Georgia, serif; text-align: center; margin: 18px 0 12px; text-wrap: balance; letter-spacing: -.015em; }
+.deck { text-align: center; font-style: italic; font-size: 18px; line-height: 1.35; text-wrap: balance; }
+.figure { margin: 18px auto; display: grid; gap: 7px; justify-items: center; }
+.figure div { display: flex; gap: 2px; } .figure span { width: 30px; height: 30px; background: var(--yellow); border: 1.5px solid #000; display: grid; place-items: center; font: 600 20px/1 Franklin, sans-serif; }
+.cols { font-size: 17px; line-height: 1.5; border-top: 1px solid; padding-top: 14px; display: grid; gap: 10px; }
+#back { display: block; margin: 20px auto 0; min-height: 44px; padding: 0 22px; border: 1px solid #000; border-radius: 99px; font: 600 16px Franklin, sans-serif; } #back:hover { background: #efebdf; }
+.fine { text-align: center; font-size: 13px; margin-top: 16px; color: #5a5548; }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9; }
+@media (min-width: 620px) { .cols { grid-template-columns: repeat(3, 1fr); gap: 18px; font-size: 16px; } #paper article { padding: 22px 30px 30px; } .ear { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { #paper article, .c.msg { animation: none; } }
