@@ -4,7 +4,9 @@ const N = GRID.length, sol = GRID.join('').split(''), calm = matchMedia('(prefer
 const cell = [], words = [], at = sol.map(() => ({}));
 let cur = 0, dir = 'A', secs = 0, playing = false, done = false, nagged = false;
 let mine = sol.map(() => ''), shown = sol.map(() => false);
-const KEY = 'crossword-' + GRID.join('').length + sol.slice(0, 8).join('');
+const KEY = 'crossword-v2-' + GRID.join('').length + sol.slice(0, 8).join('');
+try { localStorage.removeItem('crossword-' + GRID.join('').length + sol.slice(0, 8).join('')); } catch {}   // drop progress saved before v2
+if (location.search === '?reset') { try { localStorage.removeItem(KEY); } catch {} history.replaceState(null, '', location.pathname); }   // open with ?reset to start over
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ mine, shown, secs, done })); } catch {} };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.mine.length === sol.length) ({ mine, shown, secs, done } = s); } catch {}
 
